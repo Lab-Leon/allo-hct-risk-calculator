@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.DS_Store
+Thumbs.db
+
+# Local Streamlit state
+.streamlit/secrets.toml
+
+# Do not commit patient-level data or local outputs.
+data/
+outputs/
+results/
+*.xlsx
+*.xls
+*.csv
+
+# Keep only the intended lightweight model assets.
+*.zip
+*.rar
