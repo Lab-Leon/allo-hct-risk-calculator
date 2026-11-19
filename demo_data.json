@@ -1,0 +1,193 @@
+{
+  "version": "2026-09-16",
+  "horizons": {
+    "100d": {
+      "label": "Day 100",
+      "model": "Elastic-net logistic regression",
+      "higher": {
+        "events": 121,
+        "n": 946
+      },
+      "lower": {
+        "events": 88,
+        "n": 1868
+      },
+      "auc": 0.688,
+      "oe": 0.773,
+      "model_sha256": "2f3e76964e478dabcfadc9360613d7635639d16589f03fbe198218f8b9333a2e"
+    },
+    "180d": {
+      "label": "Day 180",
+      "model": "Ridge logistic regression",
+      "higher": {
+        "events": 172,
+        "n": 869
+      },
+      "lower": {
+        "events": 153,
+        "n": 1875
+      },
+      "auc": 0.69,
+      "oe": 0.724,
+      "model_sha256": "17892921274056b1200a4c0021e9d6d794738f8861651c48738b4b92927a0cc8"
+    }
+  },
+  "profiles": {
+    "profile-a": {
+      "label": "Profile A",
+      "description": "Sibling donor and no listed comorbidities",
+      "inputs": {
+        "hctciall": "0",
+        "donorgp": "HLA-identical sibling",
+        "yeartx": "2011",
+        "karnofcat": "90–100",
+        "dlco66pr": "Absent",
+        "graftgp": "Bone marrow",
+        "condint": "Myeloablative",
+        "gvhdgp": "Tacrolimus + methotrexate-based",
+        "hepmilpr": "Absent",
+        "diabetpr": "Absent"
+      },
+      "results": {
+        "100d": {
+          "stratum": "lower",
+          "shap": {
+            "hctciall": -0.05593831,
+            "donorgp": -0.10577176,
+            "yeartx": 0.02141447,
+            "karnofcat": -0.02222568,
+            "dlco66pr": 0.00934257,
+            "graftgp": -0.02331346,
+            "condint": 0.00693866,
+            "gvhdgp": -0.01552664,
+            "hepmilpr": 0.0017512,
+            "diabetpr": 0.0
+          }
+        },
+        "180d": {
+          "stratum": "lower",
+          "shap": {
+            "hctciall": -0.05224916,
+            "donorgp": -0.12237542,
+            "yeartx": 0.02400077,
+            "karnofcat": -0.02120441,
+            "dlco66pr": 0.01740133,
+            "graftgp": -0.02265679,
+            "condint": 0.0154443,
+            "gvhdgp": -0.02600296,
+            "hepmilpr": 0.00200759,
+            "diabetpr": 0.0
+          }
+        }
+      }
+    },
+    "profile-b": {
+      "label": "Profile B",
+      "description": "Partially matched donor and several comorbidities",
+      "inputs": {
+        "hctciall": "4",
+        "donorgp": "7/8 matched unrelated",
+        "yeartx": "2012",
+        "karnofcat": "Below 90",
+        "dlco66pr": "Present",
+        "graftgp": "Peripheral blood",
+        "condint": "Reduced intensity",
+        "gvhdgp": "Tacrolimus + mycophenolate-based",
+        "hepmilpr": "Present",
+        "diabetpr": "Present"
+      },
+      "results": {
+        "100d": {
+          "stratum": "higher",
+          "shap": {
+            "hctciall": 0.0674171,
+            "donorgp": 0.11669718,
+            "yeartx": 0.00500012,
+            "karnofcat": 0.06948216,
+            "dlco66pr": -0.03054497,
+            "graftgp": -0.0034697,
+            "condint": 0.00437269,
+            "gvhdgp": 0.03834954,
+            "hepmilpr": -0.01352625,
+            "diabetpr": 0.0209483
+          }
+        },
+        "180d": {
+          "stratum": "higher",
+          "shap": {
+            "hctciall": 0.07259023,
+            "donorgp": 0.08474935,
+            "yeartx": 0.00492079,
+            "karnofcat": 0.08210496,
+            "dlco66pr": -0.04397455,
+            "graftgp": -0.01455634,
+            "condint": -0.00481548,
+            "gvhdgp": 0.05400882,
+            "hepmilpr": -0.048383,
+            "diabetpr": 0.10194159
+          }
+        }
+      }
+    },
+    "profile-c": {
+      "label": "Profile C",
+      "description": "Matched unrelated donor and pulmonary comorbidity",
+      "inputs": {
+        "hctciall": "2",
+        "donorgp": "8/8 matched unrelated",
+        "yeartx": "2015",
+        "karnofcat": "90–100",
+        "dlco66pr": "Present",
+        "graftgp": "Bone marrow",
+        "condint": "Reduced intensity",
+        "gvhdgp": "Tacrolimus + methotrexate-based",
+        "hepmilpr": "Absent",
+        "diabetpr": "Absent"
+      },
+      "results": {
+        "100d": {
+          "stratum": "lower",
+          "shap": {
+            "hctciall": 0.00366765,
+            "donorgp": -0.02691234,
+            "yeartx": -0.06943561,
+            "karnofcat": -0.02238296,
+            "dlco66pr": -0.03065358,
+            "graftgp": -0.02351373,
+            "condint": 0.00437203,
+            "gvhdgp": -0.01564386,
+            "hepmilpr": 0.00178076,
+            "diabetpr": 0.0
+          }
+        },
+        "180d": {
+          "stratum": "lower",
+          "shap": {
+            "hctciall": 0.00925817,
+            "donorgp": -0.02697021,
+            "yeartx": -0.06743159,
+            "karnofcat": -0.02137723,
+            "dlco66pr": -0.04490575,
+            "graftgp": -0.02265878,
+            "condint": -0.00508778,
+            "gvhdgp": -0.02599913,
+            "hepmilpr": 0.00200594,
+            "diabetpr": 0.0
+          }
+        }
+      }
+    }
+  },
+  "feature_labels": {
+    "hctciall": "HCT-CI score",
+    "donorgp": "Donor category",
+    "yeartx": "Transplant year",
+    "karnofcat": "Karnofsky performance",
+    "dlco66pr": "Moderate pulmonary comorbidity",
+    "graftgp": "Graft source",
+    "condint": "Conditioning intensity",
+    "gvhdgp": "GVHD prophylaxis",
+    "hepmilpr": "Mild hepatic disease",
+    "diabetpr": "Treated diabetes"
+  }
+}

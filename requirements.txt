@@ -1,6 +1,1 @@
-streamlit==1.48.1
-pandas==2.3.3
-numpy==2.0.2
-scikit-learn==1.5.2
-lightgbm==4.6.0
-matplotlib==3.9.4
+streamlit==1.58.0
