@@ -1,13 +1,34 @@
-# Allo-HCT early mortality stratification
+# Allo-HCT Early Mortality Stratification — Interactive Research Companion
 
-This Streamlit demonstrator accompanies the 16 September 2026 real-cohort analysis. It offers three hand-authored fictional profiles and uses the model outputs generated for those profiles at day 100 and day 180. The interface has no patient-data entry or file upload.
+Live application: **https://allo-hct-risk-calculator.streamlit.app**
 
-Run the application with:
+This Streamlit research companion accompanies the audited CIBMTR real-cohort modeling study (*Development and Separate-Cohort External Evaluation of Early All-Cause Mortality Stratification Models After Allogeneic Hematopoietic Cell Transplantation*, frozen model release `2026-09-16`).
 
-    streamlit run app.py
+## Scope and Clinical-Safety Boundary
 
-Select a horizon and a profile to see the corresponding research stratum, grouped SHAP contributions and observed mortality by stratum in the P5679 external cohort. To open a specific view, use the URL parameters `horizon=100d` or `horizon=180d` and `profile=profile-a` through `profile-c`.
+- **Fixed fictional profiles only**: Presents three hand-authored fictional pre-transplant profiles (`Profile A`, `Profile B`, and `Profile C`) evaluated across two horizons (`Day 100` and `Day 180`).
+- **No patient-data entry or file upload**: Intentionally omits interactive clinical data entry and individual mortality probability readouts because external calibration in CIBMTR P5679 showed systematic overprediction (observed-to-expected ratios of `0.773` at day 100 and `0.724` at day 180).
+- **Zero CIBMTR record redistribution**: The app reads exclusively from `demo_data.json`, which stores only aggregate P5679 stratum proportions, external discrimination/calibration/hazard metrics, and exact precomputed grouped SHAP attributions for the three fictional profiles. No CIBMTR workbooks, individual study records, background rows, or model binaries are included.
 
-The day-100 elastic-net logistic model and day-180 ridge logistic model were developed in P5628 using the same 10 clinical variable groups. The fictional research strata were calculated with the frozen development calibration and thresholds. The signed grouped SHAP values describe changes to the base-model output in percentage points relative to the same P5628 background used for the manuscript SHAP analysis. The page serves precomputed results from `demo_data.json`, which contains no source records, background rows or model binaries. The displayed external proportions are calculated over cases with known outcomes at the selected horizon. The fixed examples are for research and education.
+## Running Locally
 
-The files under `model_assets/` and `raw_feature_pipeline_utils.py` belong to the historical calculator release. The current application reads only `demo_data.json`.
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Select a prediction horizon (`Day 100` or `Day 180`) and a fictional profile (`Profile A`–`Profile C`) to inspect the assigned research stratum, all 10 clinical predictor values, grouped SHAP contributions (percentage-point shifts relative to the frozen P5628 empirical background), and observed P5679 external mortality by stratum.
+
+Deep links are supported via query parameters:
+- `?horizon=100d&profile=profile-b`
+- `?horizon=180d&profile=profile-b`
+- `?horizon=100d&profile=profile-a`
+
+## Model Summary
+
+| Horizon | Model family | Shared predictors | Frozen P5628 OOF cutoff | P5679 External AUC | P5679 O/E ratio | P5679 Cox HR (95% CI) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Day 100 | Elastic-net logistic regression | 10 clinical variable groups | 0.1108 | 0.688 | 0.773 | 2.85 (2.07 to 4.04) |
+| Day 180 | Ridge logistic regression | 10 clinical variable groups | 0.1960 | 0.690 | 0.724 | 2.66 (2.03 to 3.66) |
+
+*Note on multivariable SHAP interpretation*: Because the composite `HCT-CI` score is included alongside overlapping binary comorbidity indicators (`Moderate pulmonary comorbidity`, `Mild hepatic disease`, and `Treated diabetes`), negative partial SHAP contributions for pulmonary or mild hepatic comorbidity reflect multivariable reweighting conditional on the composite score rather than clinical protection.

@@ -4,6 +4,7 @@
     "100d": {
       "label": "Day 100",
       "model": "Elastic-net logistic regression",
+      "threshold": 0.1108,
       "higher": {
         "events": 121,
         "n": 946
@@ -14,11 +15,15 @@
       },
       "auc": 0.688,
       "oe": 0.773,
+      "hr": 2.85,
+      "hr_ci_low": 2.07,
+      "hr_ci_high": 4.04,
       "model_sha256": "2f3e76964e478dabcfadc9360613d7635639d16589f03fbe198218f8b9333a2e"
     },
     "180d": {
       "label": "Day 180",
       "model": "Ridge logistic regression",
+      "threshold": 0.196,
       "higher": {
         "events": 172,
         "n": 869
@@ -29,6 +34,9 @@
       },
       "auc": 0.69,
       "oe": 0.724,
+      "hr": 2.66,
+      "hr_ci_low": 2.03,
+      "hr_ci_high": 3.66,
       "model_sha256": "17892921274056b1200a4c0021e9d6d794738f8861651c48738b4b92927a0cc8"
     }
   },
