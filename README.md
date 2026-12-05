@@ -7,8 +7,8 @@ This Streamlit research companion accompanies the audited CIBMTR real-cohort mod
 ## Scope and Clinical-Safety Boundary
 
 - **Fixed fictional profiles only**: Presents three hand-authored fictional pre-transplant profiles (`Profile A`, `Profile B`, and `Profile C`) evaluated across two horizons (`Day 100` and `Day 180`).
-- **No patient-data entry or file upload**: Intentionally omits interactive clinical data entry and individual mortality probability readouts because external calibration in CIBMTR P5679 showed systematic overprediction (observed-to-expected ratios of `0.773` at day 100 and `0.724` at day 180).
-- **Zero CIBMTR record redistribution**: The app reads exclusively from `demo_data.json`, which stores only aggregate P5679 stratum proportions, external discrimination/calibration/hazard metrics, and exact precomputed grouped SHAP attributions for the three fictional profiles. No CIBMTR workbooks, individual study records, background rows, or model binaries are included.
+- **No patient-data entry or file upload**: Intentionally omits interactive clinical data entry and individual mortality probability readouts because external calibration in the external evaluation cohort showed systematic overprediction (observed-to-expected ratios of `0.773` at day 100 and `0.724` at day 180).
+- **Zero CIBMTR record redistribution**: The app reads exclusively from `demo_data.json`, which stores only aggregate evaluation-cohort stratum proportions, external discrimination/calibration/hazard metrics, and exact precomputed grouped SHAP attributions for the three fictional profiles. No CIBMTR workbooks, individual study records, background rows, or model binaries are included.
 
 ## Running Locally
 
@@ -17,7 +17,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Select a prediction horizon (`Day 100` or `Day 180`) and a fictional profile (`Profile A`–`Profile C`) to inspect the assigned research stratum, all 10 clinical predictor values, grouped SHAP contributions (percentage-point shifts relative to the frozen P5628 empirical background), and observed P5679 external mortality by stratum.
+Select a prediction horizon (`Day 100` or `Day 180`) and a fictional profile (`Profile A`–`Profile C`) to inspect the assigned research stratum, all 10 clinical predictor values, grouped SHAP contributions (percentage-point shifts relative to the frozen development-cohort empirical background), and observed evaluation-cohort mortality by stratum.
 
 Deep links are supported via query parameters:
 - `?horizon=100d&profile=profile-b`
@@ -26,7 +26,7 @@ Deep links are supported via query parameters:
 
 ## Model Summary
 
-| Horizon | Model family | Shared predictors | Frozen P5628 OOF cutoff | P5679 External AUC | P5679 O/E ratio | P5679 Cox HR (95% CI) |
+| Horizon | Model family | Shared predictors | Frozen development OOF cutoff | Evaluation AUC | Evaluation O/E ratio | Evaluation Cox HR (95% CI) |
 | --- | --- | --- | --- | --- | --- | --- |
 | Day 100 | Elastic-net logistic regression | 10 clinical variable groups | 0.1108 | 0.688 | 0.773 | 2.85 (2.07 to 4.04) |
 | Day 180 | Ridge logistic regression | 10 clinical variable groups | 0.1960 | 0.690 | 0.724 | 2.66 (2.03 to 3.66) |

@@ -169,10 +169,10 @@ def main() -> None:
               <div class="demo-kicker">{escape(profile["label"])} · {escape(horizon["label"])}</div>
               <h2>{STRATA[stratum]}</h2>
               <p>{escape(profile["description"])}</p>
-              <p class="demo-note">{escape(horizon["model"])} · Frozen P5628 OOF cutoff = {horizon["threshold"]:.4f}</p>
+              <p class="demo-note">{escape(horizon["model"])} · Frozen development OOF cutoff = {horizon["threshold"]:.4f}</p>
             </section>
             <section class="demo-card">
-              <h2>Observed P5679 mortality by stratum</h2>
+              <h2>Observed evaluation-cohort mortality by stratum</h2>
               <p class="demo-note">Separate-cohort external evaluation · Records with known {escape(horizon["label"].lower())} status</p>
               <div class="demo-rates">
                 {observed_rate("Lower stratum", horizon["lower"])}
@@ -192,16 +192,16 @@ def main() -> None:
             f"""
             <section class="demo-card">
               <h2>Grouped SHAP contributions</h2>
-              <p class="demo-note">Signed percentage-point shifts to base-model output relative to the frozen P5628 empirical reference (n = 25).</p>
+              <p class="demo-note">Signed percentage-point shifts to base-model output relative to the frozen development-cohort empirical reference (n = 25).</p>
               <div class="demo-legend"><b>← Lower model output</b><b>Higher model output →</b></div>
               {contribution_chart(result["shap"])}
-              <p class="demo-note">Stratum assignment uses the P5628-calibrated score and fixed cutoff. Negative partial contributions for moderate pulmonary comorbidity or mild hepatic disease reflect multivariable reweighting conditional on composite HCT-CI score, not clinical protection. SHAP describes model behavior without causal interpretation.</p>
+              <p class="demo-note">Stratum assignment uses the development-calibrated score and fixed cutoff. Negative partial contributions for moderate pulmonary comorbidity or mild hepatic disease reflect multivariable reweighting conditional on composite HCT-CI score, not clinical protection. SHAP describes model behavior without causal interpretation.</p>
             </section>
             """
         )
     st.html(
         '<p class="demo-footer">Fixed fictional examples only. For research, methodological inspection, and education. '
-        'Cohort percentages are observed P5679 group proportions; because external O/E ratios are below 1.0, '
+        'Cohort percentages are observed evaluation-cohort group proportions; because external O/E ratios are below 1.0, '
         'this companion does not supply individual mortality probabilities or clinical treatment recommendations.</p>'
     )
 
